@@ -1,1196 +1,784 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[Personal Cybersecurity Awareness Guide] - Project Charter</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #10b981;
-            --accent: #f59e0b;
-            --danger: #ef4444;
-            --surface: #ffffff;
-            --surface-2: #f8fafc;
-            --surface-3: #e2e8f0;
-            --text: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: var(--text);
-            line-height: 1.6;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: var(--surface);
-            border-radius: 24px;
-            box-shadow: var(--shadow-lg);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .header {
-            background: var(--gradient-primary);
-            color: white;
-            padding: 60px 40px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="3" fill="rgba(255,255,255,0.05)"/><circle cx="40" cy="80" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .header h1 {
-            font-size: clamp(28px, 5vw, 42px);
-            font-weight: 700;
-            margin-bottom: 16px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header p {
-            font-size: 18px;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
-            font-weight: 300;
-        }
-
-        .nav-tabs {
-            display: flex;
-            background: var(--surface-2);
-            border-bottom: 1px solid var(--border);
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .nav-tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .nav-tab {
-            background: none;
-            border: none;
-            padding: 16px 24px;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border-bottom: 3px solid transparent;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-tab:hover {
-            background: var(--surface);
-            color: var(--primary);
-        }
-
-        .nav-tab.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-            background: var(--surface);
-        }
-
-        .content {
-            padding: 0;
-        }
-
-        .student-info {
-            background: linear-gradient(135deg, #e8f4f8 0%, #f1f8e8 100%);
-            padding: 32px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .student-info h3 {
-            color: var(--primary-dark);
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .info-item {
-            background: var(--surface);
-            padding: 20px;
-            border-radius: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .info-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .info-label {
-            font-weight: 600;
-            color: var(--primary);
-            font-size: 14px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .info-value {
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--text);
-        }
-
-        .section {
-            border-bottom: 1px solid var(--border);
-            background: var(--surface);
-        }
-
-        .section:last-child {
-            border-bottom: none;
-        }
-
-        .section-header {
-            background: var(--surface-2);
-            padding: 24px 32px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border-left: 4px solid transparent;
-        }
-
-        .section-header:hover {
-            background: #f1f5f9;
-            border-left-color: var(--primary);
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .collapse-arrow {
-            transition: transform 0.3s ease;
-            font-size: 16px;
-            color: var(--text-muted);
-        }
-
-        .section.collapsed .collapse-arrow {
-            transform: rotate(-90deg);
-        }
-
-        .section-content {
-            padding: 32px;
-            display: block;
-            opacity: 1;
-            max-height: none;
-            transition: all 0.3s ease;
-        }
-
-        .section.collapsed .section-content {
-            display: none;
-        }
-
-        .content-card {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: 1px solid var(--border);
-        }
-
-        .content-card h3 {
-            color: var(--primary-dark);
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        .content-card h4 {
-            color: var(--primary-dark);
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .content-card p {
-            color: var(--text);
-            margin-bottom: 12px;
-        }
-
-        .scope-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-top: 24px;
-        }
-
-        .scope-card {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 24px;
-            border-left: 4px solid var(--border);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            transition: all 0.3s ease;
-        }
-
-        .scope-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-        }
-
-        .scope-card.in-scope {
-            border-left-color: var(--secondary);
-            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-        }
-
-        .scope-card.roadmap {
-            border-left-color: var(--accent);
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-        }
-
-        .scope-card.out-scope {
-            border-left-color: var(--danger);
-            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-        }
-
-        .scope-card h4 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .scope-card ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .scope-card li {
-            padding: 8px 0;
-            padding-left: 24px;
-            position: relative;
-            color: var(--text);
-        }
-
-        .scope-card li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: var(--surface);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-        }
-
-        .data-table th {
-            background: var(--primary);
-            color: white;
-            padding: 16px 12px;
-            text-align: left;
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .data-table td {
-            padding: 16px 12px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-            vertical-align: top;
-        }
-
-        .data-table tr:hover {
-            background: var(--surface-2);
-        }
-
-        .data-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .budget-card {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 24px;
-            margin: 20px 0;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-            border: 1px solid var(--border);
-        }
-
-        .budget-card h3 {
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--primary-dark);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .budget-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 20px;
-            font-size: 13px;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .budget-table th,
-        .budget-table td {
-            border: 1px solid var(--border);
-            padding: 12px 10px;
-            text-align: left;
-            vertical-align: top;
-        }
-
-        .budget-table th {
-            background: var(--surface-2);
-            font-weight: 600;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .budget-section-title {
-            background: var(--primary) !important;
-            color: white !important;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .budget-subtotal {
-            background: #fef3c7 !important;
-            font-weight: 600;
-            text-align: right;
-        }
-
-        .budget-total {
-            background: var(--secondary) !important;
-            color: white !important;
-            font-weight: 700;
-            text-align: right;
-        }
-
-        .note {
-            background: var(--surface-2);
-            border-radius: 12px;
-            padding: 16px;
-            margin: 12px 0;
-            font-size: 14px;
-            color: var(--text-muted);
-            border-left: 4px solid var(--primary);
-        }
-
-        .methodology-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-            margin: 20px 0;
-        }
-
-        .methodology-card {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: 1px solid var(--border);
-        }
-
-        .methodology-card h4 {
-            color: var(--primary-dark);
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        .methodology-card img {
-            width: 100%;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            margin: 12px 0;
-        }
-
-        .screenshot-grid {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin: 20px 0;
-        }
-
-        .screenshot-item {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .screenshot-item img {
-            width: 100%;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            transition: transform 0.3s ease;
-        }
-
-        .screenshot-item img:hover {
-            transform: scale(1.02);
-        }
-
-        .screenshot-item p {
-            text-align: center;
-            font-size: 12px;
-            margin-top: 8px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .scroll-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 18px;
-            cursor: pointer;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .scroll-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .scroll-top:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-
-            .header {
-                padding: 40px 20px;
-            }
-
-            .student-info,
-            .section-header,
-            .section-content {
-                padding: 20px;
-            }
-
-            .nav-tab {
-                padding: 12px 16px;
-                font-size: 13px;
-            }
-
-            .info-grid,
-            .scope-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .screenshot-grid {
-                flex-direction: column;
-            }
-
-            .data-table {
-                font-size: 12px;
-            }
-
-            .data-table th,
-            .data-table td {
-                padding: 8px 6px;
-            }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.6s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Cybersecurity Awareness Guide</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #2c3e50;
+      background: #f8f9fa;
+    }
+    
+    .page {
+      max-width: 8.5in;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    
+    .cover {
+      height: 11in;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cover::before {
+      content: '🔒';
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    .cover h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .cover .subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .cover .author {
+      font-size: 1.2rem;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .content-page {
+      padding: 1in;
+      min-height: 11in;
+    }
+    
+    .toc {
+      margin-top: 2rem;
+    }
+    
+    .toc h2 {
+      color: #667eea;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .toc-item:hover {
+      background: #f0f4ff;
+      padding-left: 1rem;
+    }
+    
+    .toc-item .title {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    
+    .toc-item .page-num {
+      color: #667eea;
+      font-weight: bold;
+    }
+    
+    .section {
+      margin-bottom: 3rem;
+    }
+    
+    .section-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .section-icon {
+      font-size: 2.5rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    
+    .info-box {
+      background: #e8f4f8;
+      border-left: 5px solid #3498db;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 5px;
+    }
+    
+    .warning-box {
+      background: #fff3cd;
+      border-left: 5px solid #f39c12;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 5px;
+    }
+    
+    .danger-box {
+      background: #f8d7da;
+      border-left: 5px solid #e74c3c;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 5px;
+    }
+    
+    .success-box {
+      background: #d4edda;
+      border-left: 5px solid #27ae60;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 5px;
+    }
+    
+    .example-card {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    
+    .example-header {
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .checklist li {
+      padding: 0.5rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+    
+    .checklist li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #27ae60;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .tip-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .tip-list li {
+      padding: 0.75rem 0;
+      padding-left: 2.5rem;
+      position: relative;
+    }
+    
+    .tip-list li::before {
+      content: '💡';
+      position: absolute;
+      left: 0;
+      font-size: 1.3rem;
+    }
+    
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .comparison-card {
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+    
+    .comparison-card.safe {
+      background: #d4edda;
+      border: 2px solid #27ae60;
+    }
+    
+    .comparison-card.unsafe {
+      background: #f8d7da;
+      border: 2px solid #e74c3c;
+    }
+    
+    .comparison-card h4 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    
+    .quiz-container {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .quiz-question {
+      margin-bottom: 2rem;
+      display: none;
+    }
+    
+    .quiz-question.active {
+      display: block;
+    }
+    
+    .question-text {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+    }
+    
+    .quiz-options {
+      list-style: none;
+    }
+    
+    .quiz-option {
+      background: #f8f9fa;
+      padding: 1rem 1.5rem;
+      margin: 0.75rem 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .quiz-option:hover {
+      background: #e9ecef;
+      transform: translateX(5px);
+    }
+    
+    .quiz-option.selected {
+      background: #667eea;
+      color: white;
+      border-color: #5568d3;
+    }
+    
+    .quiz-option.correct {
+      background: #27ae60;
+      color: white;
+      border-color: #229954;
+    }
+    
+    .quiz-option.incorrect {
+      background: #e74c3c;
+      color: white;
+      border-color: #c0392b;
+    }
+    
+    .quiz-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .quiz-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    .quiz-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .quiz-progress {
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      color: #667eea;
+    }
+    
+    .quiz-result {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .quiz-result.show {
+      display: block;
+    }
+    
+    .quiz-score {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #667eea;
+      margin: 1rem 0;
+    }
+    
+    .infographic {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .infographic-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+    }
+    
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #667eea;
+    }
+    
+    .stat-label {
+      color: #7f8c8d;
+      margin-top: 0.5rem;
+    }
+    
+    h2 {
+      color: #2c3e50;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+    
+    h3 {
+      color: #34495e;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.4rem;
+    }
+    
+    p {
+      margin-bottom: 1rem;
+    }
+    
+    .page-number {
+      text-align: center;
+      color: #95a5a6;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+    
+    @media print {
+      .page { box-shadow: none; }
+      .quiz-btn { display: none; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>[Personal Cybersecurity Awareness Guide]</h1>
-            <p>Project Charter - Managing IT Projects Course</p>
-        </div>
-
-        <div class="nav-tabs">
-            <button class="nav-tab active" onclick="scrollToSection('student-info')">👤 Student Info</button>
-            <button class="nav-tab" onclick="scrollToSection('description')">📋 Description</button>
-            <button class="nav-tab" onclick="scrollToSection('vision')">🎯 Vision</button>
-            <button class="nav-tab" onclick="scrollToSection('business')">💼 Business Case</button>
-            <button class="nav-tab" onclick="scrollToSection('scope')">🔍 Scope</button>
-            <button class="nav-tab" onclick="scrollToSection('stakeholders')">👥 Stakeholders</button>
-            <button class="nav-tab" onclick="scrollToSection('deliverables')">📋 Deliverables</button>
-            <button class="nav-tab" onclick="scrollToSection('budget')">💰 Budget</button>
-            <button class="nav-tab" onclick="scrollToSection('methodology')">🛠️ Methodology</button>
-        </div>
-       
-        <div class="content">
-            <!-- Student Information -->
-            <div class="student-info" id="student-info">
-                <h3>👤 Student Information</h3>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <div class="info-label">Student Name</div>
-                        <div class="info-value">Berenice Fuentes</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">Course</div>
-                        <div class="info-value">Managing IT Projects</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">Semester</div>
-                        <div class="info-value">Fall Semester 2025</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 1: Project Title & Description -->
-            <div class="section" id="description">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>📋 1. Project Title & Description</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <div class="content-card">
-                        <h3>Project Title: Personal Cybersecurity Awareness Guide</h3>
-                        <p>This project will create a clear and accessible cybersecurity guide that teaches everyday internet users how to protect themselves from common online threats such as phishing, weak passwords, and unsafe browsing. The guide will provide step-by-step tips, examples, and best practices to promote safer digital habits. It will benefit students, professionals, and the general public by increasing awareness and reducing the risk of cyberattacks.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 2: Vision, Mission & Strategy Alignment -->
-            <div class="section" id="vision">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>🎯 2. Vision, Mission & Strategy Alignment</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <div class="content-card">
-                        <h4>Personal Mission Connection:</h4>
-                        <p>This project supports my personal mission of helping others stay safe and confident in the digital world. It reflects my values of education, security, and empowerment by providing people with practical tools to protect themselves online.</p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h4>Vision Alignment:</h4>
-                        <p>Completing this project moves me closer to my long-term vision of working in the cybersecurity field, where I can combine technical knowledge with communication skills to educate and protect communities. It demonstrates my ability to translate complex cybersecurity concepts into easy-to-understand guidance.</p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h4>Strategic Goal Support:</h4>
-                        <p>This project advances my strategic goal of building a strong foundation in cybersecurity knowledge while also improving my project management and communication skills. It fits into my bigger picture by serving as both a learning experience and a portfolio piece that showcases my commitment to making cybersecurity more accessible.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 3: Business Case -->
-            <div class="section" id="business">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>💼 3. Business Case & Justification</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <div class="content-card">
-                        <h4>Professional Value:</h4>
-                        <p>This project will strengthen my career by giving me hands-on experience in cybersecurity awareness and digital safety education. It will improve my portfolio with a tangible deliverable that demonstrates my ability to simplify technical concepts for diverse audiences. Additionally, it builds transferable skills such as research, writing, and communication that are valuable across cybersecurity and IT careers.</p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h4>Personal Value:</h4>
-                        <p>On a personal level, this project will improve my problem-solving and critical-thinking skills as I identify common online risks and create effective solutions. It will also give me personal satisfaction in knowing I am helping others stay safe online, while boosting my confidence in my ability to teach and guide others.</p>
-                    </div>
-                    
-                    <div class="content-card">
-                        <h4>Learning Outcomes:</h4>
-                        <p>Through this project, I will learn practical cybersecurity best practices, strengthen my project management skills, and gain experience in developing clear and accessible educational materials. I will also build industry knowledge about current cyber threats and user behaviors, preparing me for future opportunities in the cybersecurity field.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 4: High-Level Scope -->
-            <div class="section" id="scope">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>🔍 4. High-Level Scope</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <div class="scope-grid">
-                        <div class="scope-card in-scope">
-                            <h4>✅ In Scope for Semester Project</h4>
-                            <ul>
-                                <li>Develop a cybersecurity guide covering safe browsing, phishing awareness, and password management</li>
-                                <li>Include practical checklists and step-by-step safety tips</li>
-                                <li>Provide examples of common online scams and how to avoid them</li>
-                            </ul>
-                        </div>
-                       
-                        <div class="scope-card roadmap">
-                            <h4>🗺️ Roadmap Items (≤6 Months)</h4>
-                            <ul>
-                                <li>Add interactive elements such as short quizzes or scenarios to test user knowledge</li>
-                                <li>Translate the guide into other languages</li>
-                            </ul>
-                        </div>
-                       
-                        <div class="scope-card out-scope">
-                            <h4>❌ Out of Scope</h4>
-                            <ul>
-                                <li>Advanced technical training or coding lessons</li>
-                                <li>Setting up cybersecurity tools or software for users</li>
-                                <li>Turning the project into a nationwide awareness campaign</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 5: Stakeholder Register -->
-            <div class="section" id="stakeholders">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>👥 5. Stakeholder Register</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Stakeholder</th>
-                                <th>Category</th>
-                                <th>Role/Interest</th>
-                                <th>Power</th>
-                                <th>Interest</th>
-                                <th>Engagement Strategy</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Instructor</td>
-                                <td>Internal</td>
-                                <td>Provide guidance and sets evaluation criteria</td>
-                                <td>High</td>
-                                <td>High</td>
-                                <td>Check in regularly and ask for feedback</td>
-                            </tr>
-                            <tr>
-                                <td>Classmates</td>
-                                <td>Internal</td>
-                                <td>Peer reviewers</td>
-                                <td>Medium</td>
-                                <td>High</td>
-                                <td>Share drafts and ask for feedback</td>
-                            </tr>
-                            <tr>
-                                <td>Family/Friends</td>
-                                <td>External</td>
-                                <td>Test audience for guide usability</td>
-                                <td>Low</td>
-                                <td>Medium</td>
-                                <td>Provide guide and ask for simple feedback</td>
-                            </tr>
-                            <tr>
-                                <td>School Library</td>
-                                <td>Internal</td>
-                                <td>Help find research sources</td>
-                                <td>Medium</td>
-                                <td>Medium</td>
-                                <td>Ask for help with reliable sources when needed</td>
-                            </tr>
-                            <tr>
-                                <td>IT Club</td>
-                                <td>Internal/External</td>
-                                <td>Provide technical advice</td>
-                                <td>Medium</td>
-                                <td>Medium</td>
-                                <td>Engage closely and consult tips</td>
-                            </tr>
-                            <tr>
-                                <td>Social Media Followers</td>
-                                <td>External</td>
-                                <td>Help spread awareness and provide feedback</td>
-                                <td>Low</td>
-                                <td>High</td>
-                                <td>Keep informed via posts and updates</td>
-                            </tr>
-                            <tr>
-                                <td>Online Safety Blogs</td>
-                                <td>External</td>
-                                <td>Reference materials for content accuracy</td>
-                                <td>Medium</td>
-                                <td>Low</td>
-                                <td>Use reliable references</td>
-                            </tr>
-                            <tr>
-                                <td>Local Community Center</td>
-                                <td>External</td>
-                                <td>Potential group to share guide with</td>
-                                <td>Low</td>
-                                <td>Medium</td>
-                                <td>Share guide and collect feedback from community members</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <div class="content-card">
-                        <h4>Power-Interest Grid Visualization</h4>
-                        <svg width="100%" height="400" viewBox="0 0 600 400" style="border: 1px solid var(--border); border-radius: 12px; background: white;">
-                            <!-- Grid lines -->
-                            <line x1="50" y1="50" x2="550" y2="50" stroke="#e2e8f0" stroke-width="1"/>
-                            <line x1="50" y1="200" x2="550" y2="200" stroke="#64748b" stroke-width="2"/>
-                            <line x1="50" y1="350" x2="550" y2="350" stroke="#e2e8f0" stroke-width="1"/>
-                            <line x1="50" y1="50" x2="50" y2="350" stroke="#e2e8f0" stroke-width="1"/>
-                            <line x1="300" y1="50" x2="300" y2="350" stroke="#64748b" stroke-width="2"/>
-                            <line x1="550" y1="50" x2="550" y2="350" stroke="#e2e8f0" stroke-width="1"/>
-
-                            <!-- Labels -->
-                            <text x="300" y="25" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Power-Interest Grid</text>
-                            
-                            <!-- Axis labels -->
-                            <text x="25" y="130" text-anchor="middle" font-size="12" font-weight="500" fill="#64748b" transform="rotate(-90 25 130)">POWER</text>
-                            <text x="300" y="385" text-anchor="middle" font-size="12" font-weight="500" fill="#64748b">INTEREST</text>
-                            
-                            <!-- Quadrant labels -->
-                            <text x="175" y="75" text-anchor="middle" font-size="11" font-weight="500" fill="#64748b">Keep Satisfied</text>
-                            <text x="425" y="75" text-anchor="middle" font-size="11" font-weight="500" fill="#ef4444">Manage Closely</text>
-                            <text x="175" y="330" text-anchor="middle" font-size="11" font-weight="500" fill="#64748b">Monitor</text>
-                            <text x="425" y="330" text-anchor="middle" font-size="11" font-weight="500" fill="#10b981">Keep Informed</text>
-                            
-                            <!-- Power scale -->
-                            <text x="35" y="85" font-size="10" fill="#64748b">High</text>
-                            <text x="35" y="205" font-size="10" fill="#64748b">Med</text>
-                            <text x="35" y="335" font-size="10" fill="#64748b">Low</text>
-                            
-                            <!-- Interest scale -->
-                            <text x="80" y="370" font-size="10" fill="#64748b">Low</text>
-                            <text x="285" y="370" font-size="10" fill="#64748b">Medium</text>
-                            <text x="510" y="370" font-size="10" fill="#64748b">High</text>
-
-                            <!-- Stakeholder points -->
-                            <!-- Instructor (High Power, High Interest) -->
-                            <circle cx="480" cy="100" r="8" fill="#ef4444"/>
-                            <text x="490" y="95" font-size="9" fill="#1e293b">Instructor</text>
-                            
-                            <!-- Classmates (Medium Power, High Interest) -->
-                            <circle cx="450" cy="180" r="6" fill="#f59e0b"/>
-                            <text x="460" y="175" font-size="9" fill="#1e293b">Classmates</text>
-                            
-                            <!-- IT Club (Medium Power, Medium Interest) -->
-                            <circle cx="300" cy="180" r="6" fill="#f59e0b"/>
-                            <text x="310" y="175" font-size="9" fill="#1e293b">IT Club</text>
-                            
-                            <!-- School Library (Medium Power, Medium Interest) -->
-                            <circle cx="280" cy="160" r="6" fill="#f59e0b"/>
-                            <text x="290" y="155" font-size="9" fill="#1e293b">Library</text>
-                            
-                            <!-- Social Media Followers (Low Power, High Interest) -->
-                            <circle cx="480" cy="280" r="6" fill="#10b981"/>
-                            <text x="490" y="275" font-size="9" fill="#1e293b">Social Media</text>
-                            
-                            <!-- Family/Friends (Low Power, Medium Interest) -->
-                            <circle cx="280" cy="280" r="6" fill="#64748b"/>
-                            <text x="290" y="275" font-size="9" fill="#1e293b">Family/Friends</text>
-                            
-                            <!-- Local Community Center (Low Power, Medium Interest) -->
-                            <circle cx="320" cy="300" r="6" fill="#64748b"/>
-                            <text x="330" y="295" font-size="9" fill="#1e293b">Community</text>
-                            
-                            <!-- Online Safety Blogs (Medium Power, Low Interest) -->
-                            <circle cx="150" cy="160" r="6" fill="#64748b"/>
-                            <text x="90" y="155" font-size="9" fill="#1e293b">Safety Blogs</text>
-
-                            <!-- Legend -->
-                            <rect x="460" y="20" width="120" height="60" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
-                            <text x="520" y="35" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">Legend</text>
-                            <circle cx="475" cy="45" r="4" fill="#ef4444"/>
-                            <text x="485" y="48" font-size="8" fill="#1e293b">High Priority</text>
-                            <circle cx="475" cy="58" r="4" fill="#f59e0b"/>
-                            <text x="485" y="61" font-size="8" fill="#1e293b">Medium Priority</text>
-                            <circle cx="475" cy="71" r="4" fill="#10b981"/>
-                            <text x="485" y="74" font-size="8" fill="#1e293b">Low Priority</text>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 6: Deliverables chart -->
-            <div class="section" id="deliverables">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>📋 6. Deliverables Chart</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Deliverable Name</th>
-                                <th>Type</th>
-                                <th>SMART Description</th>
-                                <th>Definition of Done</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Cybersecurity Assessment Tool</td>
-                                <td>Intangible</td>
-                                <td>Develop an interactive online assessment that helps users identify their personal cybersecurity vulnerabilities and get customized recommendations by October 15th.</td>
-                                <td>Assessment tool live on website, includes questions covering major threat areas, provides personalized results and action steps, tested with users</td>
-                            </tr>
-                            <tr>
-                                <td>Cybersecurity Content Library</td>
-                                <td>Tangible</td>
-                                <td>Research and compile cybersecurity topics with practical tips, real examples, and step-by-step guides by October 30th.</td>
-                                <td>Content library contains topics, examples, and actionable tips. Content reviewed for accuracy.</td>
-                            </tr>
-                            <tr>
-                                <td>Interactive Website Platform</td>
-                                <td>Tangible</td>
-                                <td>Build and launch a fully functional cybersecurity awareness website with navigation by November 15th.</td>
-                                <td>Website live and accessible, tested on 3+ devices, includes all content, passes basic usability testing with users.</td>
-                            </tr>
-                            <tr>
-                                <td>User Feedback Analysis</td>
-                                <td>Intangible</td>
-                                <td>Collect and analyze feedback from different users to measure guide effectiveness by November 25th.</td>
-                                <td>Feedback collected from users, analysis report completed with insights and improvement recommendations, data stored securely.</td>
-                            </tr>
-                            <tr>
-                                <td>User Impact Documentation</td>
-                                <td>Outcome</td>
-                                <td>Collect and document success stories from people who used the cybersecurity guide and made safety improvements by December 1st.</td>
-                                <td>Stories collected, documented behavior changes, before/after cybersecurity practices noted, evidence of real-world guide usage and impact.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Budget Estimate Section -->
-            <div class="section" id="budget">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>💰 7. Budget Estimate</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <div class="budget-card">
-                        <h3>💰 Budget Estimate</h3>
-                        <div style="overflow-x:auto;">
-                            <table class="budget-table">
-                                <thead>
-                                    <tr>
-                                        <th>Cost Item</th>
-                                        <th>Quantity/Hours</th>
-                                        <th>Rate/Price</th>
-                                        <th>Total Cost</th>
-                                        <th>Notes</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td colspan="5" class="budget-section-title">Labor Costs</td></tr>
-                                    <tr><td>Content Writer</td><td>120 hrs</td><td>$25.00</td><td>$3,000.00</td><td>Research + write cybersecurity sections</td></tr>
-                                    <tr><td>Graphic Designer</td><td>90 hrs</td><td>$30.00</td><td>$2,700.00</td><td>Design layout, visuals, infographics</td></tr>
-                                    <tr><td>Web Developer</td><td>78 hrs</td><td>$40.00</td><td>$3,120.00</td><td>Website setup, uploads, testing</td></tr>
-                                    <tr><td>Marketing Coordinator</td><td>72 hrs</td><td>$28.00</td><td>$2,016.00</td><td>Social media promotion & outreach</td></tr>
-                                    <tr><td>Business Analyst</td><td>60 hrs</td><td>$35.00</td><td>$2,100.00</td><td>Oversight, approvals, coordination</td></tr>
-                                    <tr><td colspan="3" class="budget-subtotal">Labor Subtotal</td><td colspan="2">$12,936.00</td></tr>
-
-                                    <tr><td colspan="5" class="budget-section-title">Equipment/Software</td></tr>
-                                    <tr><td>Canva Pro License</td><td>3 months</td><td>$12.99</td><td>$39.00</td><td>Used for creating visuals/layout</td></tr>
-                                    <tr><td>Grammarly Premium</td><td>3 months</td><td>$30.00</td><td>$90.00</td><td>Polishes writing for clarity</td></tr>
-                                    <tr><td>Adobe Stock Images</td><td>1 pack</td><td>$50.00</td><td>$50.00</td><td>High-quality graphics</td></tr>
-                                    <tr><td>Web Hosting + Domain</td><td>3 months</td><td>$12.00</td><td>$36.00</td><td>To host the online guide</td></tr>
-                                    <tr><td>Cloud Storage</td><td>3 months</td><td>$10.00</td><td>$30.00</td><td>File sharing & collaboration</td></tr>
-                                    <tr><td colspan="3" class="budget-subtotal">Equipment/Software Subtotal</td><td colspan="2">$245.00</td></tr>
-
-                                    <tr><td colspan="5" class="budget-section-title">Materials</td></tr>
-                                    <tr><td>Training Materials</td><td>Flat</td><td>$100.00</td><td>$100.00</td><td>Handouts/workshop materials</td></tr>
-                                    <tr><td>Infographic Templates</td><td>Flat</td><td>$25.00</td><td>$25.00</td><td>Pre-designed graphics</td></tr>
-                                    <tr><td>Printed Posters/Handouts</td><td>50 copies</td><td>$1.50</td><td>$75.00</td><td>Awareness materials for students/community</td></tr>
-                                    <tr><td colspan="3" class="budget-subtotal">Materials Subtotal</td><td colspan="2">$200.00</td></tr>
-
-                                    <tr><td colspan="5" class="budget-section-title">Services</td></tr>
-                                    <tr><td>Security Audit</td><td>Flat</td><td>$200.00</td><td>$200.00</td><td>Check guide + site for safety</td></tr>
-                                    <tr><td>Website Hosting Support</td><td>3 months</td><td>$20.00</td><td>$60.00</td><td>Technical support for hosting</td></tr>
-                                    <tr><td>Translation Service</td><td>5 pages</td><td>$15.00</td><td>$75.00</td><td>Translate guide sections</td></tr>
-                                    <tr><td>Marketing/Outreach Service</td><td>Flat</td><td>$150.00</td><td>$150.00</td><td>Help with campaign promotion</td></tr>
-                                    <tr><td colspan="3" class="budget-subtotal">Services Subtotal</td><td colspan="2">$485.00</td></tr>
-
-                                    <tr><td colspan="3" class="budget-subtotal">Subtotal Direct Costs</td><td colspan="2">$13,866.00</td></tr>
-                                    <tr><td colspan="3" class="budget-subtotal">Contingency Reserve (20%)</td><td colspan="2">$2,773.20</td></tr>
-                                    <tr><td colspan="3" class="budget-total">Total Project Budget</td><td colspan="2">$16,639.20</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div class="note">
-                            <strong>Budget Breakdown (%):</strong><br>
-                            Labor: 77.8% | Equipment/Software: 1.47% | Materials: 1.20% | Services: 2.91% | Contingency: 16.67%
-                        </div>
-
-                        <div class="note">
-                            <strong>Major Risks & Mitigation:</strong><br>
-                            • Scope creep/additional work → Define scope clearly, change control, track requests.<br>
-                            • Price fluctuations → Monitor market rates, adjust procurement.<br>
-                            • Resource availability/labor shortages → Cross-train staff, backup resources, buffer schedule.<br>
-                        </div>
-
-                        <div class="note">
-                            <strong>Contingency Reasoning:</strong><br>
-                            20% buffer covers common risks (scope changes, material price shifts, labor shortages) without inflating budget.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section: Project Methodology & Tools -->
-            <div class="section" id="methodology">
-                <div class="section-header" onclick="toggleSection(this)">
-                    <h2 class="section-title">
-                        <span>🛠️ 8. Project Methodology & Tools</span>
-                        <span class="collapse-arrow">▼</span>
-                    </h2>
-                </div>
-                <div class="section-content">
-                    <div class="content-card">
-                        <h4>Project Methodology Explanation:</h4>
-                        <p>For my cybersecurity guide project, I chose a <strong>Predictive Methodology</strong>. This method works well because the tasks and goals are clear from the start. It helps me plan everything step by step and finish on time.</p>
-                    </div>
-
-                    <div class="content-card">
-                        <h4>Project Methodology Diagram:</h4>
-                        <p>The diagram below shows how the Predictive method is used in this project:</p>
-                        <svg width="100%" height="300" viewBox="0 0 800 300" style="border: 1px solid var(--border); border-radius: 12px; background: white;">
-                            <!-- Phase boxes -->
-                            <rect x="20" y="100" width="120" height="60" fill="#2563eb" stroke="#1d4ed8" stroke-width="2" rx="8"/>
-                            <text x="80" y="125" text-anchor="middle" fill="white" font-size="12" font-weight="600">INITIATION</text>
-                            <text x="80" y="140" text-anchor="middle" fill="white" font-size="10">Charter & Planning</text>
-
-                            <rect x="170" y="100" width="120" height="60" fill="#10b981" stroke="#059669" stroke-width="2" rx="8"/>
-                            <text x="230" y="125" text-anchor="middle" fill="white" font-size="12" font-weight="600">PLANNING</text>
-                            <text x="230" y="140" text-anchor="middle" fill="white" font-size="10">Scope & Resources</text>
-
-                            <rect x="320" y="100" width="120" height="60" fill="#f59e0b" stroke="#d97706" stroke-width="2" rx="8"/>
-                            <text x="380" y="125" text-anchor="middle" fill="white" font-size="12" font-weight="600">EXECUTION</text>
-                            <text x="380" y="140" text-anchor="middle" fill="white" font-size="10">Create & Build</text>
-
-                            <rect x="470" y="100" width="120" height="60" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2" rx="8"/>
-                            <text x="530" y="125" text-anchor="middle" fill="white" font-size="12" font-weight="600">MONITORING</text>
-                            <text x="530" y="140" text-anchor="middle" fill="white" font-size="10">Track Progress</text>
-
-                            <rect x="620" y="100" width="120" height="60" fill="#ef4444" stroke="#dc2626" stroke-width="2" rx="8"/>
-                            <text x="680" y="125" text-anchor="middle" fill="white" font-size="12" font-weight="600">CLOSING</text>
-                            <text x="680" y="140" text-anchor="middle" fill="white" font-size="10">Deliver & Review</text>
-
-                            <!-- Arrows -->
-                            <path d="M 140 130 L 170 130" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
-                            <path d="M 290 130 L 320 130" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
-                            <path d="M 440 130 L 470 130" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
-                            <path d="M 590 130 L 620 130" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
-
-                            <!-- Arrow marker -->
-                            <defs>
-                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-                                    <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
-                                </marker>
-                            </defs>
-
-                            <!-- Title -->
-                            <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Predictive Project Management Methodology</text>
-
-                            <!-- Deliverables timeline -->
-                            <text x="80" y="200" text-anchor="middle" font-size="10" fill="#64748b">Oct 15</text>
-                            <text x="80" y="215" text-anchor="middle" font-size="9" fill="#64748b">Assessment Tool</text>
-
-                            <text x="230" y="200" text-anchor="middle" font-size="10" fill="#64748b">Oct 30</text>
-                            <text x="230" y="215" text-anchor="middle" font-size="9" fill="#64748b">Content Library</text>
-
-                            <text x="380" y="200" text-anchor="middle" font-size="10" fill="#64748b">Nov 15</text>
-                            <text x="380" y="215" text-anchor="middle" font-size="9" fill="#64748b">Website Platform</text>
-
-                            <text x="530" y="200" text-anchor="middle" font-size="10" fill="#64748b">Nov 25</text>
-                            <text x="530" y="215" text-anchor="middle" font-size="9" fill="#64748b">User Feedback</text>
-
-                            <text x="680" y="200" text-anchor="middle" font-size="10" fill="#64748b">Dec 1</text>
-                            <text x="680" y="215" text-anchor="middle" font-size="9" fill="#64748b">Impact Docs</text>
-                        </svg>
-                    </div>
-
-                    <div class="content-card">
-                        <h4>Project Tool Selection Explanation:</h4>
-                        <p>I chose <strong>Microsoft Planner</strong> to organize my project. It helps me track tasks, set deadlines, and see all my work in one place. It also makes it easy to adjust tasks if needed.</p>
-                    </div>
-
-                    <div class="content-card">
-                        <h4>Project Tool Screenshots:</h4>
-                        <div class="screenshot-grid">
-                            <div class="screenshot-item">
-                                <img src="Board.png" alt="Microsoft Planner Board View" style="width:100%; border-radius:12px; border: 1px solid var(--border);">
-                                <p>Board View</p>
-                            </div>
-                            <div class="screenshot-item">
-                                <img src="Grid.png" alt="Microsoft Planner Grid View" style="width:100%; border-radius:12px; border: 1px solid var(--border);">
-                                <p>Grid View</p>
-                            </div>
-                            <div class="screenshot-item">
-                                <img src="Charts.png" alt="Microsoft Planner Charts View" style="width:100%; border-radius:12px; border: 1px solid var(--border);">
-                                <p>Chart View</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <!-- Cover Page -->
+  <div class="page cover">
+    <h1>🔒 Personal Cybersecurity Awareness Guide</h1>
+    <div class="subtitle">Your Essential Guide to Staying Safe Online</div>
+    <div style="margin: 2rem 0;">
+      <div style="font-size: 1.1rem; margin: 0.5rem 0;">✓ Protect Against Phishing</div>
+      <div style="font-size: 1.1rem; margin: 0.5rem 0;">✓ Create Strong Passwords</div>
+      <div style="font-size: 1.1rem; margin: 0.5rem 0;">✓ Browse Safely Online</div>
     </div>
+    <div class="author">By Berenice Fuentes<br>Fall 2025</div>
+  </div>
 
-    <button class="scroll-top" onclick="scrollToTop()">↑</button>
+  <!-- Table of Contents -->
+  <div class="page content-page">
+    <div class="toc">
+      <h2>📑 Table of Contents</h2>
+      <div class="toc-item">
+        <span class="title">Introduction: Why Cybersecurity Matters</span>
+        <span class="page-num">3</span>
+      </div>
+      <div class="toc-item">
+        <span class="title">Chapter 1: Understanding Phishing Attacks</span>
+        <span class="page-num">4</span>
+      </div>
+      <div class="toc-item">
+        <span class="title">Chapter 2: Password Security & Management</span>
+        <span class="page-num">8</span>
+      </div>
+      <div class="toc-item">
+        <span class="title">Chapter 3: Safe Browsing Practices</span>
+        <span class="page-num">12</span>
+      </div>
+      <div class="toc-item">
+        <span class="title">Interactive Quiz: Test Your Knowledge</span>
+        <span class="page-num">16</span>
+      </div>
+      <div class="toc-item">
+        <span class="title">Quick Reference Guide</span>
+        <span class="page-num">18</span>
+      </div>
+    </div>
+    <div class="page-number">Page 2</div>
+  </div>
 
-    <script>
-        function toggleSection(header) {
-            const section = header.parentElement;
-            section.classList.toggle('collapsed');
-        }
+  <!-- Introduction -->
+  <div class="page content-page">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">🌐</span>
+        <span class="section-title">Introduction</span>
+      </div>
+      
+      <h2>Why Cybersecurity Matters to YOU</h2>
+      
+      <p>In today's digital world, we do almost everything online: banking, shopping, socializing, and working. But with great convenience comes great responsibility! Cybercriminals are constantly developing new ways to steal your personal information, money, and identity.</p>
+      
+      <div class="info-box">
+        <strong>📊 Did You Know?</strong><br>
+        Over 800,000 people fall victim to cybercrime every year, with losses exceeding $10 billion annually. The good news? Most attacks can be prevented with basic cybersecurity awareness!
+      </div>
+      
+      <div class="infographic">
+        <div class="infographic-title">Cyber Threats by the Numbers</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-number">91%</div>
+            <div class="stat-label">of cyberattacks start with phishing emails</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">81%</div>
+            <div class="stat-label">of breaches involve weak passwords</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">$4.35M</div>
+            <div class="stat-label">average cost of a data breach</div>
+          </div>
+        </div>
+      </div>
+      
+      <h3>What You'll Learn in This Guide</h3>
+      <p>This guide is designed for beginners—no technical background needed! You'll learn practical, easy-to-follow strategies to:</p>
+      
+      <ul class="tip-list">
+        <li>Recognize and avoid phishing scams</li>
+        <li>Create and manage strong passwords</li>
+        <li>Browse the internet safely and securely</li>
+        <li>Protect your personal information online</li>
+      </ul>
+      
+      <div class="success-box">
+        <strong>💪 You've Got This!</strong><br>
+        Cybersecurity isn't just for IT professionals. By learning these basic practices, you'll significantly reduce your risk of becoming a victim. Let's get started!
+      </div>
+    </div>
+    <div class="page-number">Page 3</div>
+  </div>
 
-        function scrollToSection(sectionId) {
-            const element = document.getElementById(sectionId);
-            element.scrollIntoView({ behavior: 'smooth' });
-            
-            // Update active tab
-            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
-            event.target.classList.add('active');
-        }
+  <!-- Chapter 1: Phishing -->
+  <div class="page content-page">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">🎣</span>
+        <span class="section-title">Chapter 1: Understanding Phishing</span>
+      </div>
+      
+      <h2>What is Phishing?</h2>
+      <p>Phishing is like digital fishing—criminals cast out fake emails, messages, or websites as "bait" to trick you into revealing sensitive information like passwords, credit card numbers, or Social Security numbers.</p>
+      
+      <div class="danger-box">
+        <strong>⚠️ Warning!</strong><br>
+        Phishing attacks have become increasingly sophisticated. Even tech-savvy people can fall victim if they're not careful!
+      </div>
+      
+      <h3>Common Types of Phishing Attacks</h3>
+      
+      <div class="example-card">
+        <div class="example-header">📧 Email Phishing</div>
+        <p><strong>Example:</strong> You receive an email that appears to be from your bank saying "Suspicious activity detected! Click here to verify your account immediately."</p>
+        <p><strong>What happens:</strong> The link takes you to a fake website that looks identical to your bank's site, where criminals steal your login credentials.</p>
+      </div>
+      
+      <div class="example-card">
+        <div class="example-header">💬 SMS/Text Phishing (Smishing)</div>
+        <p><strong>Example:</strong> "Your package delivery failed. Update your address here: [suspicious link]"</p>
+        <p><strong>What happens:</strong> Clicking the link may install malware on your phone or steal your information.</p>
+      </div>
+      
+      <div class="example-card">
+        <div class="example-header">📞 Voice Phishing (Vishing)</div>
+        <p><strong>Example:</strong> A caller claims to be from the IRS or tech support, saying you owe money or your computer is infected.</p>
+        <p><strong>What happens:</strong> They pressure you into sharing sensitive information or making payments.</p>
+      </div>
+    </div>
+    <div class="page-number">Page 4</div>
+  </div>
 
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+  <!-- Phishing Continued -->
+  <div class="page content-page">
+    <div class="section">
+      <h2>🚨 Red Flags: How to Spot a Phishing Attempt</h2>
+      
+      <div class="comparison-grid">
+        <div class="comparison-card safe">
+          <h4>✅ LEGITIMATE Email</h4>
+          <ul style="text-align: left; padding-left: 1.5rem;">
+            <li>From official company domain</li>
+            <li>Professional grammar & spelling</li>
+            <li>Personalized greeting</li>
+            <li>Secure HTTPS links</li>
+            <li>No urgent pressure</li>
+          </ul>
+        </div>
+        <div class="comparison-card unsafe">
+          <h4>❌ PHISHING Email</h4>
+          <ul style="text-align: left; padding-left: 1.5rem;">
+            <li>Suspicious sender address</li>
+            <li>Spelling/grammar errors</li>
+            <li>Generic greeting ("Dear user")</li>
+            <li>Strange or shortened URLs</li>
+            <li>Creates urgent panic</li>
+          </ul>
+        </div>
+      </div>
+      
+      <h3>🔍 Real-World Example: Can You Spot the Phishing Email?</h3>
+      
+      <div class="example-card">
+        <div class="example-header">Suspicious Email #1</div>
+        <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; font-family: monospace; font-size: 0.9rem;">
+          <strong>From:</strong> security-alert@amaz0n-verify.com<br>
+          <strong>Subject:</strong> URGENT: Your Account Will Be Closed!<br><br>
+          Dear Valued Customer,<br><br>
+          We have detected unusual activity on your account. Your account will be suspended within 24 hours if you don't verify your information immediately.<br><br>
+          <span style="color: #e74c3c; text-decoration: underline;">Click here to verify now!</span><br><br>
+          Amazon Security Team
+        </div>
+        <div class="danger-box" style="margin-top: 1rem;">
+          <strong>🚨 This is PHISHING! Here's why:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>❌ Sender address has "0" instead of "o" (amaz0n)</li>
+            <li>❌ Creates false urgency ("24 hours")</li>
+            <li>❌ Generic greeting instead of your name</li>
+            <li>❌ Suspicious link (hover to check real URL)</li>
+            <li>❌ Real companies don't ask for verification via email</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="page-number">Page 5</div>
+  </div>
 
-        // Show/hide scroll to top button
-        window.addEventListener('scroll', function() {
-            const scrollTop = document.querySelector('.scroll-top');
-            if (window.pageYOffset > 300) {
-                scrollTop.classList.add('visible');
-            } else {
-                scrollTop.classList.remove('visible');
-            }
-        });
+  <!-- Phishing Protection -->
+  <div class="page content-page">
+    <div class="section">
+      <h2>🛡️ How to Protect Yourself from Phishing</h2>
+      
+      <h3>Essential Protection Strategies</h3>
+      
+      <ul class="checklist">
+        <li><strong>Think Before You Click:</strong> Never click links in unexpected emails or texts. Go directly to the company's official website instead.</li>
+        <li><strong>Verify the Sender:</strong> Check email addresses carefully. Look for misspellings or suspicious domains.</li>
+        <li><strong>Hover Over Links:</strong> Before clicking, hover your mouse over links to see the real URL destination.</li>
+        <li><strong>Enable Two-Factor Authentication (2FA):</strong> Even if criminals get your password, they can't access your account without the second verification step.</li>
+        <li><strong>Keep Software Updated:</strong> Security updates patch vulnerabilities that phishers exploit.</li>
+        <li><strong>Use Email Filters:</strong> Enable spam filters to catch obvious phishing attempts.</li>
+        <li><strong>Trust Your Instincts:</strong> If something feels off, it probably is. When in doubt, contact the company directly using official contact information.</li>
+      </ul>
+      
+      <div class="info-box">
+        <strong>💡 Pro Tip:</strong> Create a separate email address just for online shopping and subscriptions. Use your primary email only for important accounts like banking. This limits exposure if one email gets compromised.
+      </div>
+      
+      <h3>What to Do If You Think You've Been Phished</h3>
+      
+      <div class="warning-box">
+        <strong>Act fast if you:</strong>
+        <ul style="margin-top: 0.5rem;">
+          <li>✓ Clicked a suspicious link</li>
+          <li>✓ Entered personal information on a fake site</li>
+          <li>✓ Downloaded an attachment from a phishing email</li>
+        </ul>
+      </div>
+      
+      <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+        <li><strong>Change Your Passwords Immediately</strong> - Start with email, banking, and any affected accounts</li>
+        <li><strong>Run Antivirus Software</strong> - Scan your device for malware</li>
+        <li><strong>Contact Your Bank</strong> - If you shared financial information, alert your bank immediately</li>
+        <li><strong>Report the Phishing Attempt</strong> - Forward phishing emails to reportphishing@apwg.org</li>
+        <li><strong>Monitor Your Accounts</strong> - Watch for suspicious activity for several weeks</li>
+      </ol>
+    </div>
+    <div class="page-number">Page 6</div>
+  </div>
 
-        // Update active tab based on scroll position
-        window.addEventListener('scroll', function() {
-            const sections = ['student-info', 'description', 'vision', 'business', 'scope', 'stakeholders', 'deliverables', 'budget', 'methodology'];
-            const navTabs = document.querySelectorAll('.nav-tab');
-            
-            let current = '';
-            sections.forEach(section => {
-                const element = document.getElementById(section);
-                const rect = element.getBoundingClientRect();
-                if (rect.top <= 100) {
-                    current = section;
-                }
-            });
+  <!-- Chapter 2: Passwords -->
+  <div class="page content-page">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">🔑</span>
+        <span class="section-title">Chapter 2: Password Security</span>
+      </div>
+      
+      <h2>Why Strong Passwords Matter</h2>
+      <p>Your password is the key to your digital life. Weak passwords are like leaving your front door unlocked—criminals can walk right in!</p>
+      
+      <div class="infographic">
+        <div class="infographic-title">How Fast Can Hackers Crack Your Password?</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-number">Instant</div>
+            <div class="stat-label">"password123"</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3 seconds</div>
+            <div class="stat-label">8 characters, letters only</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">8 hours</div>
+            <div class="stat-label">8 characters, mixed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">34,000 years</div>
+            <div class="stat-label">12+ characters, mixed with symbols</div>
+          </div>
+        </div>
+      </div>
+      
+      <h3>❌ Common Password Mistakes</h3>
+      
+      <div class="danger-box">
+        <strong>Never use these passwords (they're the most hacked!):</strong>
+        <ul style="margin-top: 0.5rem;">
+          <li>• password, 123456, qwerty</li>
+          <li>• Your name, birthday, or pet's name</li>
+          <li>• Common words found in the dictionary</li>
+          <li>• The same password for multiple accounts</li>
+          <li>• Variations like "Password1!" or "P@ssword"</li>
+        </ul>
+      </div>
+      
+      <h3>✅ Creating Strong Passwords</h3>
+      
+      <div class="success-box">
+        <strong>The Perfect Password Formula:</strong>
+        <ul style="margin-top: 0.5rem;">
+          <li>✓ At least 12-16 characters long</li>
+          <li>✓ Mix of uppercase and lowercase letters</li>
+          <li>✓ Include numbers and special symbols (!@#$%)</li>
+          <li>✓ Unique for each account</li>
+          <li>✓ Not based on personal information</li>
+        </ul>
+      </div>
+    </div>
+    <div class="page-number">Page 8</div>
+  </div>
 
-            navTabs.forEach((tab, index) => {
-                tab.classList.remove('active');
-                if (sections[index] === current) {
-                    tab.classList.add('active');
-                }
-            });
-        });
-
-        // Add fade-in animation on load
-        document.addEventListener('DOMContentLoaded', function() {
-            document.body.classList.add('fade-in');
-        });
-    </script>
-</body>
-</html>
+  <!-- Password Management -->
+  <div class="page content-page">
+    <div class="section">
+      <h2>🎯 Easy Password Creation Strategies</h2>
+      
+      <h3>Method 1: The Passphrase Technique</h3>
+      <div class="example-card">
+        <div class="example-header">Example: Create a Memorable Passphrase</div>
+        <p><strong>Start with a sentence:</strong> "I love eating 3 tacos every Friday evening!"</p>
+        <p><strong>Take first letters:</strong> Ile3teFK!</p>
+        <p><strong>Result:</strong> A strong, memorable password!</p>
+        <div class="success-box" style="margin-top: 1rem;">
+          <strong>Why it works:</strong> It's easy for you to remember but nearly impossible for hackers to guess!
+        </div>
+      </div>
+      
+      <h3>Method 2: Random Words + Numbers + Symbols</h3>
+      <div class="example-card">
+        <div class="example-header">Example: The Diceware Method</div>
+        <p><strong>Pick 4-5 random words:</strong> Blue-Mountain-Coffee-72-Running!</p>
+        <p><strong>Add numbers and symbols:</strong> Makes it even stronger</p>
+        <div class="comparison-grid" style="margin-top: 1rem;">
+          <div class="comparison-card unsafe">
+            <h4>❌ Weak</h4>
+            <p>Coffee2024</p>
+          </div>
+          <div class="comparison-card safe">
+            <h4>✅ Strong</h4>
+            <p>Blue-Mountain-Coffee-72-Running!</p>
+          </div>
+        </div>
+      </div>
+      
+      <h2>🗄️ Password Management Tools</h2>
+      
+      <div class="info-box">
+        <strong>💡 Use a Password Manager!</strong><br>
+        Password managers are like a secure vault for all your passwords. You only need to remember ONE master password!
+      </div>
+      
+      <h3>Recommended Password Managers:</h3>
+      <ul class="tip-list">
+        <li><strong>Bitwarden</strong> - Free and open-source</li>
+        <li><strong>1Password</strong> - User-friendly with family plans</li>
+        <li><strong>LastPass</strong> - Free basic version available</li>
+        <li><strong>Dashlane</strong> - Includes dark web monitoring</li>
+      </ul>
+      
+      <div class="success-box">
+        <strong>✓ Benefits of Password Managers:</strong>
+        <ul>
+          <li>• Generates ultra-strong random passwords</li>
+          <li>• Automatically fills in login forms</li>
+          <li>• Stores passwords with military-grade encryption</li>
+          <li>• Syncs across all your devices</li>
+          <li>• Alerts you to compromised passwords</li>
+        </ul>
+      </div>
+    </div>
+    <div class="page-number">Page 9</div>
+  </div
